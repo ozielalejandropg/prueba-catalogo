@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creaciones & Diseños | Impresión Premium y Rotulación</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#FDF0F8',
+              100: '#FCE2F3',
+              200: '#F9C4E6',
+              500: '#E91E8C',
+              600: '#C7176F',
+              700: '#A01257',
+              900: '#5C0B34',
+            },
+            ink: '#0A0A0F',
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #0A0A0F;
+      overflow-x: hidden;
+    }
+
+    /* ── Display font utility ── */
+    .font-display { font-family: 'Bebas Neue', cursive; }
+
+    /* ── SIGNATURE ELEMENT: Outlined/hollow text (preprensa ref.) ── */
+    .text-stroke-brand {
+      -webkit-text-stroke: 3px #E91E8C;
+      color: transparent;
+    }
+    .text-stroke-ink {
+      -webkit-text-stroke: 2px #0A0A0F;
+      color: transparent;
+    }
+    .text-stroke-white {
+      -webkit-text-stroke: 2px #ffffff;
+      color: transparent;
+    }
+
+    /* ── Decorative label ── */
+    .eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ── Nav link underline animation ── */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: #E91E8C;
+      transition: width 0.28s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── CMYK floating dots ── */
+    @keyframes drift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-14px) rotate(8deg); }
+    }
+    .cmyk-dot { border-radius: 50%; mix-blend-mode: multiply; }
+    .drift-1 { animation: drift 5.0s ease-in-out infinite; }
+    .drift-2 { animation: drift 6.5s ease-in-out infinite 1.2s; }
+    .drift-3 { animation: drift 4.8s ease-in-out infinite 0.6s; }
+    .drift-4 { animation: drift 7.2s ease-in-out infinite 2.0s; }
+
+    /* ── Service cards ── */
+    .service-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.35s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(233, 30, 140, 0.12);
+    }
+    .card-icon {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .service-card:hover .card-icon {
+      transform: scale(1.12) rotate(-6deg);
+    }
+    .card-cta {
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .service-card:hover .card-cta {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Gallery items ── */
+    .gallery-item {
+      transition: transform 0.32s ease, box-shadow 0.32s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item:hover {
+      transform: scale(1.04);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      z-index: 2;
+    }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem;
+    }
+    .gallery-badge {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-bottom: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── Pattern texture ── */
+    .dot-pattern {
+      background-image: radial-gradient(circle, #E91E8C22 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .stripe-pattern {
+      background-image: repeating-linear-gradient(
+        45deg, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 1px,
+        transparent 0, transparent 50%
+      );
+      background-size: 20px 20px;
+    }
+
+    /* ── CTA strip hover ── */
+    .cta-strip-btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta-strip-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.3);
+    }
+
+    /* ── Footer social icons ── */
+    .social-icon {
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+    .social-icon:hover {
+      border-color: #E91E8C;
+      background-color: rgba(233, 30, 140, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #f5f5f5; }
+    ::-webkit-scrollbar-thumb { background: #E91E8C; border-radius: 4px; }
+
+    /* ── Pulse availability dot ── */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(1.3); }
+    }
+    .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+    /* ── Hero gradient for 'D' background ── */
+    .hero-bg-letter {
+      font-family: 'Bebas Neue', cursive;
+      font-size: min(46vw, 680px);
+      line-height: 1;
+      -webkit-text-stroke: 1.5px #f0f0f0;
+      color: transparent;
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-6">
+
+      <!-- Logotipo -->
+      <a href="#" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display text-xl text-white leading-none select-none"
+             style="background: linear-gradient(135deg, #E91E8C, #ff6bb5);">
+          C
+        </div>
+        <div class="leading-none">
+          <span class="font-display text-lg sm:text-xl tracking-wide text-ink">CREACIONES</span>
+          <span class="font-display text-lg sm:text-xl tracking-wide text-brand-500"> &amp; DISEÑOS</span>
+        </div>
+      </a>
+
+      <!-- Nav links — desktop -->
+      <nav class="hidden md:flex items-center gap-7">
+        <a href="#servicios"  class="nav-link text-sm font-medium text-gray-500 hover:text-ink transition-colors">Servicios</a>
+        <a href="#proyectos"  class="nav-link text-sm font-medium text-gray-500 hover:text-ink transition-colors">Proyectos</a>
+        <a href="#contacto"   class="nav-link text-sm font-medium text-gray-500 hover:text-ink transition-colors">Contacto</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <a href="https://wa.me/521234567890" target="_blank" rel="noopener"
+         class="hidden md:flex items-center gap-2 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all"
+         style="background:#E91E8C; box-shadow: 0 4px 18px rgba(233,30,140,0.35);">
+        <!-- WhatsApp icon -->
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.11 1.52 5.84L.05 23.95a.75.75 0 00.93.93l6.11-1.47A11.95 11.95 0 0012 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22c-1.9 0-3.68-.51-5.21-1.39l-.37-.22-3.88.93.93-3.88-.22-.37A9.95 9.95 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/>
+        </svg>
+        Cotizar ahora
+      </a>
+
+      <!-- Mobile menu button -->
+      <button class="md:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors" aria-label="Menú">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════════════ -->
+  <section class="relative min-h-screen flex items-center pt-20 pb-16 px-5 sm:px-8 overflow-hidden bg-white">
+
+    <!-- Large background letter (decorative) -->
+    <div class="hero-bg-letter absolute right-[-2%] top-1/2 -translate-y-[48%] select-none opacity-80 hidden lg:block" aria-hidden="true">D</div>
+
+    <!-- CMYK floating dots (signature atmosphere) -->
+    <div class="absolute top-28 right-16 drift-1 pointer-events-none" aria-hidden="true">
+      <div class="cmyk-dot w-14 h-14 bg-cyan-400 opacity-25"></div>
+    </div>
+    <div class="absolute top-36 right-28 drift-2 pointer-events-none" aria-hidden="true">
+      <div class="cmyk-dot w-9 h-9 opacity-20" style="background:#E91E8C;"></div>
+    </div>
+    <div class="absolute top-52 right-14 drift-3 pointer-events-none" aria-hidden="true">
+      <div class="cmyk-dot w-6 h-6 bg-yellow-400 opacity-30"></div>
+    </div>
+    <div class="absolute top-40 right-40 drift-4 pointer-events-none" aria-hidden="true">
+      <div class="cmyk-dot w-11 h-11 bg-gray-900 opacity-10"></div>
+    </div>
+
+    <!-- Registration marks (preprensa decoration) -->
+    <div class="absolute top-24 left-5 text-gray-200 text-2xl select-none pointer-events-none" aria-hidden="true">⊕</div>
+    <div class="absolute bottom-24 right-5 text-gray-200 text-2xl select-none pointer-events-none" aria-hidden="true">⊕</div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full">
+      <div class="max-w-2xl xl:max-w-3xl">
+
+        <!-- Eyebrow -->
+        <div class="inline-flex items-center gap-2.5 mb-7">
+          <div class="w-8 h-0.5 rounded-full" style="background:#E91E8C;"></div>
+          <span class="eyebrow text-brand-500">Impresión &amp; Rotulación Premium · Guadalajara</span>
+        </div>
+
+        <!-- ★ Headline con texto outline (ELEMENTO FIRMA) ★ -->
+        <h1 class="font-display leading-[0.92] mb-7" style="font-size: clamp(3.4rem, 8.5vw, 7.8rem);">
+          <span class="block text-ink">LLEVAMOS</span>
+          <span class="block text-stroke-brand" aria-label="TUS IDEAS">TUS IDEAS</span>
+          <span class="block text-ink">AL MUNDO</span>
+          <span class="block" style="color: #E91E8C;">FÍSICO.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-gray-500 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-lg">
+          Sublimación, corte láser, señalética en acrílico e instalación de lonas.
+          Calidad sin concesiones, diseño que impacta.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-start gap-4">
+          <a href="https://wa.me/521234567890" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2.5 text-white font-bold text-base px-8 py-4 rounded-full transition-all"
+             style="background:#E91E8C; box-shadow: 0 8px 32px rgba(233,30,140,0.35);"
+             onmouseover="this.style.boxShadow='0 12px 40px rgba(233,30,140,0.5)'; this.style.transform='translateY(-2px)'"
+             onmouseout="this.style.boxShadow='0 8px 32px rgba(233,30,140,0.35)'; this.style.transform='translateY(0)'">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.11 1.52 5.84L.05 23.95a.75.75 0 00.93.93l6.11-1.47A11.95 11.95 0 0012 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22c-1.9 0-3.68-.51-5.21-1.39l-.37-.22-3.88.93.93-3.88-.22-.37A9.95 9.95 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/>
+            </svg>
+            Cotizar por WhatsApp
+          </a>
+
+          <a href="#proyectos"
+             class="inline-flex items-center gap-2 text-gray-600 hover:text-ink font-semibold text-base transition-colors group">
+            Ver proyectos
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-16 flex flex-wrap gap-x-10 gap-y-6">
+          <div>
+            <div class="font-display text-5xl text-ink">+500</div>
+            <div class="eyebrow text-gray-400 mt-1">Proyectos entregados</div>
+          </div>
+          <div class="w-px self-stretch bg-gray-100 hidden sm:block"></div>
+          <div>
+            <div class="font-display text-5xl text-ink">8+</div>
+            <div class="eyebrow text-gray-400 mt-1">Años de experiencia</div>
+          </div>
+          <div class="w-px self-stretch bg-gray-100 hidden sm:block"></div>
+          <div>
+            <div class="font-display text-5xl text-ink">24h</div>
+            <div class="eyebrow text-gray-400 mt-1">Entregas express</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom gradient fade -->
+    <div class="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-gray-50/80 to-transparent pointer-events-none"></div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       SERVICIOS
+  ═══════════════════════════════════════════════════════ -->
+  <section id="servicios" class="bg-gray-50 py-24 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section header -->
+      <div class="mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2.5 mb-5">
+            <div class="w-8 h-0.5 rounded-full" style="background:#E91E8C;"></div>
+            <span class="eyebrow text-brand-500">Lo que hacemos</span>
+          </div>
+          <h2 class="font-display leading-none text-ink" style="font-size: clamp(2.8rem, 6vw, 5.5rem);">
+            NUESTROS<br><span style="color:#E91E8C;">SERVICIOS</span>
+          </h2>
+        </div>
+        <p class="text-gray-400 max-w-sm text-sm leading-relaxed">
+          Cada trabajo es una oportunidad de dejar tu huella en el mundo.
+          Calidad impresa en cada pieza, desde el diseño hasta la instalación.
+        </p>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- ── Card 1: Rotulación Vehicular ── -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 cursor-pointer group">
+          <div class="card-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 shadow-lg"
+               style="background: linear-gradient(135deg, #4f46e5, #7c3aed); box-shadow: 0 8px 20px rgba(79,70,229,0.3);">
+            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.92 6.01A2 2 0 0017.5 5h-11a2 2 0 00-1.92 1.01L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.08-5.99zM6.5 16A1.5 1.5 0 115 14.5 1.5 1.5 0 016.5 16zm11 0A1.5 1.5 0 1116 14.5a1.5 1.5 0 011.5 1.5zM5 11l1.5-4.5h11L19 11z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-ink text-lg mb-2">Rotulación Vehicular</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Vinil, ploteo y empapelado completo de autos, camionetas y flotillas. Tu marca en movimiento, 24/7.
+          </p>
+          <div class="card-cta mt-5 flex items-center gap-1.5 text-sm font-semibold text-brand-500">
+            Conocer más
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ── Card 2: Corte Láser ── -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 cursor-pointer group">
+          <div class="card-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 shadow-lg"
+               style="background: linear-gradient(135deg, #f59e0b, #f97316); box-shadow: 0 8px 20px rgba(245,158,11,0.3);">
+            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-ink text-lg mb-2">Corte Láser MDF</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Piezas personalizadas en madera MDF con precisión milimétrica. Letras, adornos, displays y más.
+          </p>
+          <div class="card-cta mt-5 flex items-center gap-1.5 text-sm font-semibold text-brand-500">
+            Conocer más
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ── Card 3: Señalética ── -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 cursor-pointer group">
+          <div class="card-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 shadow-lg"
+               style="background: linear-gradient(135deg, #06b6d4, #0891b2); box-shadow: 0 8px 20px rgba(6,182,212,0.3);">
+            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3L2 8l10 5 10-5-10-5zM2 13.5l10 5 10-5M2 19l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-ink text-lg mb-2">Señalética Empresarial</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Letreros, placas directivas y señalética corporativa en acrílico de alta transparencia y acabados premium.
+          </p>
+          <div class="card-cta mt-5 flex items-center gap-1.5 text-sm font-semibold text-brand-500">
+            Conocer más
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ── Card 4: Sublimación ── -->
+        <div class="service-card bg-white rounded-2xl p-7 border border-gray-100 cursor-pointer group">
+          <div class="card-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6 shadow-lg"
+               style="background: linear-gradient(135deg, #E91E8C, #f472b6); box-shadow: 0 8px 20px rgba(233,30,140,0.3);">
+            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-ink text-lg mb-2">Sublimación</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Playeras, tazas, cojines, gorras y más. Colores permanentes y vibrantes que no se desvanecen.
+          </p>
+          <div class="card-cta mt-5 flex items-center gap-1.5 text-sm font-semibold text-brand-500">
+            Conocer más
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CTA STRIP
+  ═══════════════════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-14 px-5 sm:px-8" style="background:#E91E8C;">
+    <div class="stripe-pattern absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <!-- Floating decorative circles -->
+    <div class="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-white opacity-5 pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -right-8 -bottom-10 w-36 h-36 rounded-full bg-white opacity-5 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-7">
+      <div class="text-white text-center sm:text-left">
+        <div class="font-display text-4xl sm:text-5xl leading-none">¿TIENES UN PROYECTO?</div>
+        <p class="text-white/70 mt-2 text-sm">Diseño, producción e instalación — todo en un solo lugar.</p>
+      </div>
+      <a href="https://wa.me/521234567890" target="_blank" rel="noopener"
+         class="cta-strip-btn flex-shrink-0 inline-flex items-center gap-2.5 bg-white font-bold px-8 py-4 rounded-full text-base"
+         style="color:#E91E8C;">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.11 1.52 5.84L.05 23.95a.75.75 0 00.93.93l6.11-1.47A11.95 11.95 0 0012 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22c-1.9 0-3.68-.51-5.21-1.39l-.37-.22-3.88.93.93-3.88-.22-.37A9.95 9.95 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/>
+        </svg>
+        Solicitar cotización
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       PROYECTOS — GALERÍA
+  ═══════════════════════════════════════════════════════ -->
+  <section id="proyectos" class="py-24 px-5 sm:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section header -->
+      <div class="mb-14">
+        <div class="inline-flex items-center gap-2.5 mb-5">
+          <div class="w-8 h-0.5 rounded-full" style="background:#E91E8C;"></div>
+          <span class="eyebrow text-brand-500">Portafolio de trabajo</span>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+          <h2 class="font-display leading-none text-ink" style="font-size: clamp(2.8rem, 6vw, 5.5rem);">
+            NUESTROS<br><span class="text-stroke-ink">PROYECTOS</span>
+          </h2>
+          <p class="text-gray-400 max-w-xs text-sm leading-relaxed">
+            Una selección de trabajos realizados para empresas y clientes de toda la región occidental de México.
+          </p>
+        </div>
+      </div>
+
+      <!-- Gallery grid — placeholder divs con degradados -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" style="grid-auto-rows: 175px;">
+
+        <!-- 1: Flotilla vehicular — TALL (row-span-2) -->
+        <div class="gallery-item col-span-1 lg:row-span-2 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(160deg, #312e81, #6d28d9, #4f46e5);">
+          <!-- Pattern overlay -->
+          <div class="absolute inset-0 opacity-15 pointer-events-none"
+               style="background-image: repeating-linear-gradient(120deg, white 0, white 1px, transparent 0, transparent 18px);" aria-hidden="true"></div>
+          <!-- Icon -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25" aria-hidden="true">
+            <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.92 6.01A2 2 0 0017.5 5h-11a2 2 0 00-1.92 1.01L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.08-5.99zM6.5 16A1.5 1.5 0 115 14.5 1.5 1.5 0 016.5 16zm11 0A1.5 1.5 0 1116 14.5a1.5 1.5 0 011.5 1.5zM5 11l1.5-4.5h11L19 11z"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(79,70,229,0.7);">Vehicular</span>
+            <div class="font-bold text-white text-sm">Flotilla Empresarial</div>
+            <div class="text-white/60 text-xs mt-0.5">12 unidades rotuladas</div>
+          </div>
+        </div>
+
+        <!-- 2: Letreros acrílico -->
+        <div class="gallery-item col-span-1 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #0891b2, #22d3ee);">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25" aria-hidden="true">
+            <div class="w-24 h-14 border-2 border-white rounded-lg flex items-center justify-center">
+              <div class="text-white text-xs font-bold tracking-widest font-display text-xl">LOGO</div>
+            </div>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(8,145,178,0.7);">Acrílico</span>
+            <div class="font-bold text-white text-sm">Letreros Acrílico</div>
+          </div>
+        </div>
+
+        <!-- 3: Tazas sublimación -->
+        <div class="gallery-item col-span-1 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #be185d, #E91E8C, #f472b6);">
+          <div class="absolute inset-0 flex items-center justify-center gap-2.5 pointer-events-none opacity-30" aria-hidden="true">
+            <div class="w-8 h-12 rounded-b-2xl rounded-t-md" style="background:rgba(255,255,255,0.5);"></div>
+            <div class="w-8 h-12 rounded-b-2xl rounded-t-md" style="background:rgba(255,255,255,0.35);"></div>
+            <div class="w-8 h-12 rounded-b-2xl rounded-t-md" style="background:rgba(255,255,255,0.5);"></div>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(190,24,93,0.7);">Sublimación</span>
+            <div class="font-bold text-white text-sm">Tazas Personalizadas</div>
+          </div>
+        </div>
+
+        <!-- 4: Señalética de seguridad -->
+        <div class="gallery-item col-span-1 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #d97706, #f97316);">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25" aria-hidden="true">
+            <div class="flex flex-col gap-2">
+              <div class="w-28 h-4 rounded bg-white/60"></div>
+              <div class="w-20 h-4 rounded bg-white/40"></div>
+              <div class="w-24 h-4 rounded bg-white/50"></div>
+            </div>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(217,119,6,0.7);">Señalética</span>
+            <div class="font-bold text-white text-sm">Señalética de Seguridad</div>
+          </div>
+        </div>
+
+        <!-- 5: MDF corte láser -->
+        <div class="gallery-item col-span-1 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #78350f, #b45309, #92400e);">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <div class="relative w-20 h-20 opacity-35">
+              <div class="absolute inset-0 border-2 border-white rounded-sm rotate-45"></div>
+              <div class="absolute inset-4 border border-white/70 rounded-sm rotate-45"></div>
+              <svg class="absolute inset-0 m-auto w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(120,53,15,0.7);">Corte Láser</span>
+            <div class="font-bold text-white text-sm">Piezas MDF Decorativas</div>
+          </div>
+        </div>
+
+        <!-- 6: Empapelado flotilla — WIDE (col-span-2) -->
+        <div class="gallery-item col-span-2 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #1e293b, #334155, #475569);">
+          <!-- Brand stripe accent -->
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl pointer-events-none" style="background:#E91E8C;" aria-hidden="true"></div>
+          <div class="absolute inset-0 flex items-center justify-center gap-10 pointer-events-none opacity-20" aria-hidden="true">
+            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.92 6.01A2 2 0 0017.5 5h-11a2 2 0 00-1.92 1.01L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.08-5.99z"/>
+            </svg>
+            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.92 6.01A2 2 0 0017.5 5h-11a2 2 0 00-1.92 1.01L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.08-5.99z"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(30,41,59,0.8);">Vehicular</span>
+            <div class="font-bold text-white text-sm">Empapelado Completo — Flotilla Logística</div>
+          </div>
+        </div>
+
+        <!-- 7: Uniformes sublimación -->
+        <div class="gallery-item col-span-1 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #065f46, #059669, #34d399);">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25" aria-hidden="true">
+            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.94 11.29l-4.22-7.31A2 2 0 0013.98 3H10a2 2 0 00-1.74 1L4 11.29a1 1 0 00.01 1.01l1.96 3.38A1 1 0 007 16h1v5a1 1 0 001 1h6a1 1 0 001-1v-5h1a1 1 0 00.86-.48l2-3.38a1 1 0 00.08-.85z"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(6,95,70,0.7);">Sublimación</span>
+            <div class="font-bold text-white text-sm">Uniformes Corporativos</div>
+          </div>
+        </div>
+
+        <!-- 8: Lona instalada -->
+        <div class="gallery-item col-span-1 rounded-2xl cursor-pointer"
+             style="background: linear-gradient(135deg, #9f1239, #e11d48, #f43f5e);">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25" aria-hidden="true">
+            <div class="w-32 h-16 border-2 border-white/70 rounded-sm flex items-center justify-center">
+              <div class="text-white text-xs font-display text-2xl tracking-widest">BANNER</div>
+            </div>
+          </div>
+          <div class="gallery-overlay rounded-2xl">
+            <span class="gallery-badge text-white" style="background:rgba(159,18,57,0.7);">Lonas</span>
+            <div class="font-bold text-white text-sm">Instalación de Lonas</div>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <!-- Ver más CTA -->
+      <div class="text-center mt-10">
+        <a href="https://wa.me/521234567890" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 border-2 font-bold px-8 py-3.5 rounded-full text-sm transition-all"
+           style="border-color:#E91E8C; color:#E91E8C;"
+           onmouseover="this.style.background='#E91E8C'; this.style.color='white';"
+           onmouseout="this.style.background='transparent'; this.style.color='#E91E8C';">
+          Enviar más proyectos por WhatsApp
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       LOGOBARRA DE CONFIANZA
+  ═══════════════════════════════════════════════════════ -->
+  <section class="bg-gray-50 py-14 px-5 sm:px-8 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-9">
+        <span class="eyebrow text-gray-400">Empresas que confían en nosotros</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-8 md:gap-14">
+        <!-- Logo placeholders -->
+        <div class="h-8 w-24 bg-gray-200 rounded-lg opacity-40"></div>
+        <div class="h-8 w-20 bg-gray-200 rounded-lg opacity-40"></div>
+        <div class="h-8 w-28 bg-gray-200 rounded-lg opacity-40"></div>
+        <div class="h-8 w-20 bg-gray-200 rounded-lg opacity-40"></div>
+        <div class="h-8 w-24 bg-gray-200 rounded-lg opacity-40"></div>
+        <div class="h-8 w-16 bg-gray-200 rounded-lg opacity-40"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer id="contacto" class="bg-ink text-white py-16 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+
+        <!-- Col 1: Marca + Social -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-5">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display text-xl text-white leading-none"
+                 style="background: linear-gradient(135deg, #E91E8C, #f472b6);">C</div>
+            <div class="leading-none">
+              <span class="font-display text-xl tracking-wide">CREACIONES</span>
+              <span class="font-display text-xl tracking-wide text-brand-500"> &amp; DISEÑOS</span>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-7 max-w-xs">
+            Llevamos tus ideas al mundo físico con la más alta calidad en impresión, rotulación y personalización.
+          </p>
+          <!-- Social icons -->
+          <div class="flex items-center gap-3">
+            <!-- Instagram -->
+            <a href="#" class="social-icon w-10 h-10 rounded-full border border-white/20 flex items-center justify-center" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="social-icon w-10 h-10 rounded-full border border-white/20 flex items-center justify-center" aria-label="Facebook">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073C24 5.446 18.627 0 12 0S0 5.446 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/521234567890" target="_blank" rel="noopener"
+               class="social-icon w-10 h-10 rounded-full border border-white/20 flex items-center justify-center" aria-label="WhatsApp">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.11 1.52 5.84L.05 23.95a.75.75 0 00.93.93l6.11-1.47A11.95 11.95 0 0012 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22c-1.9 0-3.68-.51-5.21-1.39l-.37-.22-3.88.93.93-3.88-.22-.37A9.95 9.95 0 012 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" class="social-icon w-10 h-10 rounded-full border border-white/20 flex items-center justify-center" aria-label="TikTok">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Servicios links -->
+        <div>
+          <div class="font-display text-xl text-gray-400 mb-6 tracking-wide">SERVICIOS</div>
+          <ul class="space-y-3">
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></span>
+                Rotulación Vehicular
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></span>
+                Corte Láser en MDF
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></span>
+                Señalética Empresarial
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></span>
+                Sublimación
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></span>
+                Instalación de Lonas
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></span>
+                Letreros en Acrílico
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Contacto -->
+        <div>
+          <div class="font-display text-xl text-gray-400 mb-6 tracking-wide">CONTACTO</div>
+          <ul class="space-y-5">
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                   style="background: rgba(233,30,140,0.15);">
+                <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-white text-sm font-semibold">+52 1 234 567 8900</div>
+                <div class="text-gray-500 text-xs mt-0.5">WhatsApp y llamadas</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                   style="background: rgba(233,30,140,0.15);">
+                <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-white text-sm font-semibold">hola@creacionesydisenos.mx</div>
+                <div class="text-gray-500 text-xs mt-0.5">Respuesta en menos de 24 h</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                   style="background: rgba(233,30,140,0.15);">
+                <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-white text-sm font-semibold">Guadalajara, Jalisco, MX</div>
+                <div class="text-gray-500 text-xs mt-0.5">Servicio a toda la región occidental</div>
+              </div>
+            </li>
+            <!-- Horario -->
+            <li class="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2">
+              <span class="pulse-dot w-2 h-2 rounded-full bg-green-400 flex-shrink-0" aria-hidden="true"></span>
+              <span class="text-white/70 text-xs">Disponibles ahora · Lun–Sáb 9:00–19:00</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="text-gray-500 text-xs text-center sm:text-left">
+          © 2025 Creaciones &amp; Diseños · Todos los derechos reservados · Guadalajara, Jalisco
+        </div>
+        <div class="text-gray-600 text-xs flex items-center gap-1.5">
+          Hecho con
+          <span style="color:#E91E8C;">♥</span>
+          en México
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
